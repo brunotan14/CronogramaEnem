@@ -1,0 +1,1443 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Cronograma ENEM — 8 meses</title>
+
+    <style>
+      :root {
+        --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display",
+          "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial;
+
+        --bg0: #ffffff;
+        --bg1: #f6f7f9;
+        --surface: #ffffff;
+        --text: #0b1220;
+        --text2: #4b5565;
+        --text3: #6b7280;
+        --border: rgba(16, 24, 40, 0.12);
+        --border2: rgba(16, 24, 40, 0.18);
+
+        --brand: #185fa5;
+        --brandWeak: rgba(24, 95, 165, 0.14);
+        --focus: #2b77c7;
+
+        --rSm: 12px;
+        --rMd: 16px;
+        --rLg: 20px;
+        --rPill: 999px;
+
+        --shadowSm: 0 1px 2px rgba(0, 0, 0, 0.08);
+        --shadowMd: 0 14px 30px rgba(0, 0, 0, 0.12);
+
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --t1: 140ms;
+        --t2: 220ms;
+
+        --mat: #378add;
+        --nat: #639922;
+        --hum: #ba7517;
+        --ling: #7f77dd;
+        --red: #d85a30;
+        --sim: #d4537e;
+
+        --bMatBg: #e6f1fb;
+        --bMatFg: #0c447c;
+        --bNatBg: #eaf3de;
+        --bNatFg: #27500a;
+        --bHumBg: #faeeda;
+        --bHumFg: #633806;
+        --bLingBg: #eeedfe;
+        --bLingFg: #3c3489;
+        --bRedBg: #faece7;
+        --bRedFg: #712b13;
+        --bSimBg: #fbeaf0;
+        --bSimFg: #72243e;
+      }
+
+      :root[data-theme="dark"] {
+        --bg0: #0b0f17;
+        --bg1: #0f1724;
+        --surface: #0e1624;
+        --text: #e8eef8;
+        --text2: #b6c2d4;
+        --text3: #93a4bb;
+        --border: rgba(232, 238, 248, 0.12);
+        --border2: rgba(232, 238, 248, 0.18);
+        --brandWeak: rgba(105, 176, 255, 0.16);
+        --shadowSm: 0 1px 2px rgba(0, 0, 0, 0.5);
+        --shadowMd: 0 20px 52px rgba(0, 0, 0, 0.55);
+
+        --bMatBg: rgba(55, 138, 221, 0.18);
+        --bMatFg: #bfe0ff;
+        --bNatBg: rgba(99, 153, 34, 0.18);
+        --bNatFg: #d2f1a7;
+        --bHumBg: rgba(186, 117, 23, 0.18);
+        --bHumFg: #ffd7a0;
+        --bLingBg: rgba(127, 119, 221, 0.18);
+        --bLingFg: #dbd7ff;
+        --bRedBg: rgba(216, 90, 48, 0.18);
+        --bRedFg: #ffd1c2;
+        --bSimBg: rgba(212, 83, 126, 0.18);
+        --bSimFg: #ffc7da;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: var(--font-sans);
+        color: var(--text);
+        background: radial-gradient(1200px 600px at 15% -10%, var(--brandWeak), transparent 55%),
+          radial-gradient(900px 540px at 95% 10%, rgba(127, 119, 221, 0.1), transparent 60%), var(--bg0);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+      }
+      :focus-visible {
+        outline: 3px solid color-mix(in oklab, var(--focus), white 20%);
+        outline-offset: 2px;
+        border-radius: 10px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition-duration: 1ms !important;
+          animation-duration: 1ms !important;
+        }
+      }
+
+      .app {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 18px 16px 34px;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        padding: 14px 0 12px;
+        backdrop-filter: blur(10px);
+        background: color-mix(in oklab, var(--bg0), transparent 20%);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar__row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: grid;
+        gap: 2px;
+      }
+      .brand__title {
+        font-size: 16px;
+        font-weight: 750;
+        letter-spacing: -0.01em;
+      }
+      .brand__subtitle {
+        font-size: 12px;
+        color: var(--text2);
+        line-height: 1.35;
+      }
+
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .control {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: var(--rPill);
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--surface), transparent 10%);
+        box-shadow: var(--shadowSm);
+      }
+      .control__label {
+        font-size: 12px;
+        color: var(--text2);
+        user-select: none;
+        white-space: nowrap;
+      }
+      .control__input,
+      .control__select {
+        font: inherit;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--text);
+      }
+      .control__input {
+        width: 230px;
+        max-width: 58vw;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--surface), transparent 6%);
+        color: var(--text);
+        border-radius: var(--rPill);
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: var(--shadowSm);
+        transition: transform var(--t1) var(--ease), background var(--t1) var(--ease),
+          border-color var(--t1) var(--ease), box-shadow var(--t1) var(--ease);
+      }
+      .btn:hover {
+        background: color-mix(in oklab, var(--bg1), var(--surface) 40%);
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+
+      .legend {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: var(--rPill);
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--surface), transparent 12%);
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background: var(--dot, var(--brand));
+        box-shadow: 0 0 0 4px color-mix(in oklab, var(--dot, var(--brand)), transparent 86%);
+      }
+      .dot--mat {
+        --dot: var(--mat);
+      }
+      .dot--nat {
+        --dot: var(--nat);
+      }
+      .dot--hum {
+        --dot: var(--hum);
+      }
+      .dot--ling {
+        --dot: var(--ling);
+      }
+      .dot--red {
+        --dot: var(--red);
+      }
+      .dot--sim {
+        --dot: var(--sim);
+      }
+
+      .tablist {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      .tab {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--surface), transparent 8%);
+        color: var(--text2);
+        border-radius: var(--rPill);
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1;
+        cursor: pointer;
+        user-select: none;
+        transition: background var(--t1) var(--ease), border-color var(--t1) var(--ease),
+          transform var(--t1) var(--ease), color var(--t1) var(--ease), box-shadow var(--t1) var(--ease);
+      }
+      .tab:hover {
+        background: color-mix(in oklab, var(--bg1), var(--surface) 35%);
+        color: var(--text);
+      }
+      .tab[aria-selected="true"] {
+        border-color: color-mix(in oklab, var(--brand), var(--border) 15%);
+        background: color-mix(in oklab, var(--brand), var(--surface) 14%);
+        color: #eaf3ff;
+        box-shadow: 0 12px 20px rgba(24, 95, 165, 0.2);
+      }
+
+      main {
+        padding-top: 16px;
+      }
+      .panel {
+        display: none;
+        animation: panelIn var(--t2) var(--ease);
+      }
+      .panel[aria-hidden="false"] {
+        display: block;
+      }
+      @keyframes panelIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .section-header {
+        margin: 8px 0 14px;
+      }
+      .month-header {
+        margin: 0 0 6px;
+        font-size: clamp(18px, 2vw + 12px, 24px);
+        font-weight: 800;
+        letter-spacing: -0.015em;
+      }
+      .month-sub {
+        margin: 0;
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.55;
+      }
+
+      .tip-box {
+        background: color-mix(in oklab, var(--bg1), var(--surface) 28%);
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--brand);
+        border-radius: var(--rMd);
+        padding: 12px 14px;
+        margin: 14px 0;
+        font-size: 13px;
+        color: var(--text2);
+        line-height: 1.6;
+        box-shadow: var(--shadowSm);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin: 14px 0;
+      }
+      @media (max-width: 920px) {
+        .cards {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .stat {
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--surface), transparent 6%);
+        border-radius: var(--rLg);
+        padding: 14px 14px;
+        box-shadow: var(--shadowSm);
+      }
+      .stat__num {
+        font-size: 22px;
+        font-weight: 850;
+      }
+      .stat__label {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--text2);
+      }
+
+      .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+        margin: 14px 0 18px;
+      }
+      .topic-card {
+        background: color-mix(in oklab, var(--bg1), var(--surface) 18%);
+        border: 1px solid var(--border);
+        border-radius: var(--rLg);
+        padding: 12px 14px;
+        box-shadow: var(--shadowSm);
+      }
+      .topic-disc {
+        font-size: 11px;
+        font-weight: 850;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .topic-list {
+        font-size: 12px;
+        color: var(--text2);
+        line-height: 1.7;
+      }
+
+      .week-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 12px;
+        margin: 14px 0 18px;
+      }
+      @media (max-width: 520px) {
+        .week-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Week card base (works for <div> and <details>) */
+      .week-card {
+        border: 1px solid var(--border);
+        border-radius: var(--rLg);
+        background: color-mix(in oklab, var(--surface), transparent 6%);
+        box-shadow: var(--shadowSm);
+      }
+      .week-card:hover {
+        box-shadow: var(--shadowMd);
+        border-color: color-mix(in oklab, var(--brand), var(--border) 60%);
+      }
+
+      /* Accordion weeks (when using <details>) */
+      details.week-card {
+        border: 1px solid var(--border);
+        border-radius: var(--rLg);
+        background: color-mix(in oklab, var(--surface), transparent 6%);
+        box-shadow: var(--shadowSm);
+        overflow: clip;
+      }
+      /* Non-accordion weeks (when using <div>) */
+      div.week-card {
+        padding: 12px 14px;
+      }
+      .week-summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 12px 14px;
+        background: linear-gradient(
+          180deg,
+          color-mix(in oklab, var(--bg1), var(--surface) 30%),
+          color-mix(in oklab, var(--surface), transparent 6%)
+        );
+      }
+      .week-summary::-webkit-details-marker {
+        display: none;
+      }
+      .week-meta {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .week-label {
+        font-size: 11px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text3);
+      }
+      .week-hint {
+        font-size: 11px;
+        color: var(--text3);
+      }
+      .week-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 850;
+        letter-spacing: -0.01em;
+        color: var(--text);
+      }
+      .week-body {
+        padding: 0 14px 12px;
+      }
+      .day-row {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr);
+        gap: 10px;
+        align-items: start;
+        padding: 9px 0;
+        border-top: 1px solid var(--border);
+      }
+      .day-name {
+        font-size: 12px;
+        font-weight: 850;
+        color: var(--text2);
+      }
+      .day-content {
+        font-size: 12.5px;
+        color: var(--text);
+        line-height: 1.55;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 10px;
+        font-weight: 900;
+        padding: 3px 8px;
+        border-radius: var(--rPill);
+        margin-left: 6px;
+        vertical-align: middle;
+        border: 1px solid color-mix(in oklab, currentColor, transparent 80%);
+      }
+      .b-mat {
+        background: var(--bMatBg);
+        color: var(--bMatFg);
+      }
+      .b-nat {
+        background: var(--bNatBg);
+        color: var(--bNatFg);
+      }
+      .b-hum {
+        background: var(--bHumBg);
+        color: var(--bHumFg);
+      }
+      .b-ling {
+        background: var(--bLingBg);
+        color: var(--bLingFg);
+      }
+      .b-red {
+        background: var(--bRedBg);
+        color: var(--bRedFg);
+      }
+      .b-sim {
+        background: var(--bSimBg);
+        color: var(--bSimFg);
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a class="sr-only" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar" role="banner">
+      <div class="app">
+        <div class="topbar__row">
+          <div class="brand">
+            <div class="brand__title">Cronograma ENEM — 8 meses</div>
+            <div class="brand__subtitle">3h/dia · interface premium · navegação rápida</div>
+          </div>
+
+          <div class="controls" aria-label="Ferramentas">
+            <div class="control" role="group" aria-label="Buscar no cronograma">
+              <span class="control__label">Buscar</span>
+              <input
+                id="q"
+                class="control__input"
+                type="search"
+                inputmode="search"
+                placeholder="Ex.: funções, ecologia, redação…"
+                aria-label="Buscar por termo"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="control" role="group" aria-label="Filtrar por disciplina">
+              <label class="control__label" for="disc">Disciplina</label>
+              <select id="disc" class="control__select" aria-label="Filtrar por disciplina">
+                <option value="">Todas</option>
+                <option value="b-mat">Matemática</option>
+                <option value="b-nat">Ciências da Natureza</option>
+                <option value="b-hum">Ciências Humanas</option>
+                <option value="b-ling">Linguagens</option>
+                <option value="b-red">Redação</option>
+                <option value="b-sim">Simulado / Exercícios</option>
+              </select>
+            </div>
+
+            <button id="toggleTheme" class="btn" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
+          </div>
+        </div>
+
+        <nav class="legend" aria-label="Legenda de cores">
+          <span class="pill"><span class="dot dot--mat" aria-hidden="true"></span>Matemática</span>
+          <span class="pill"><span class="dot dot--nat" aria-hidden="true"></span>Ciências da Natureza</span>
+          <span class="pill"><span class="dot dot--hum" aria-hidden="true"></span>Ciências Humanas</span>
+          <span class="pill"><span class="dot dot--ling" aria-hidden="true"></span>Linguagens</span>
+          <span class="pill"><span class="dot dot--red" aria-hidden="true"></span>Redação</span>
+          <span class="pill"><span class="dot dot--sim" aria-hidden="true"></span>Simulado</span>
+        </nav>
+
+        <nav class="tablist" role="tablist" aria-label="Navegação do cronograma por seções">
+          <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" type="button">
+            Visão Geral
+          </button>
+          <button class="tab" role="tab" id="tab-temas" aria-controls="panel-temas" aria-selected="false" type="button" tabindex="-1">
+            Temas Prioritários
+          </button>
+          <button class="tab" role="tab" id="tab-m1" aria-controls="panel-m1" aria-selected="false" type="button" tabindex="-1">
+            Mês 1
+          </button>
+          <button class="tab" role="tab" id="tab-m2" aria-controls="panel-m2" aria-selected="false" type="button" tabindex="-1">
+            Mês 2
+          </button>
+          <button class="tab" role="tab" id="tab-m3" aria-controls="panel-m3" aria-selected="false" type="button" tabindex="-1">
+            Mês 3
+          </button>
+          <button class="tab" role="tab" id="tab-m4" aria-controls="panel-m4" aria-selected="false" type="button" tabindex="-1">
+            Mês 4
+          </button>
+          <button class="tab" role="tab" id="tab-m5" aria-controls="panel-m5" aria-selected="false" type="button" tabindex="-1">
+            Mês 5
+          </button>
+          <button class="tab" role="tab" id="tab-m6" aria-controls="panel-m6" aria-selected="false" type="button" tabindex="-1">
+            Mês 6
+          </button>
+          <button class="tab" role="tab" id="tab-m7" aria-controls="panel-m7" aria-selected="false" type="button" tabindex="-1">
+            Mês 7
+          </button>
+          <button class="tab" role="tab" id="tab-m8" aria-controls="panel-m8" aria-selected="false" type="button" tabindex="-1">
+            Mês 8
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="conteudo" class="app" role="main">
+      <section id="panel-overview" class="panel" role="tabpanel" aria-labelledby="tab-overview" aria-hidden="false" tabindex="0">
+        <header class="section-header">
+          <h1 class="month-header">Cronograma ENEM — 8 meses · 3h/dia</h1>
+          <p class="month-sub">Baseado na análise dos temas mais cobrados (ENEM 2009–2024). Foco reforçado em Matemática e Ciências da Natureza.</p>
+        </header>
+
+        <div class="cards" role="list" aria-label="Resumo do plano">
+          <div class="stat" role="listitem"><div class="stat__num">8</div><div class="stat__label">meses de estudo</div></div>
+          <div class="stat" role="listitem"><div class="stat__num">3h</div><div class="stat__label">por dia</div></div>
+          <div class="stat" role="listitem"><div class="stat__num">~720h</div><div class="stat__label">total estimado</div></div>
+          <div class="stat" role="listitem"><div class="stat__num">6</div><div class="stat__label">simulados mensais</div></div>
+        </div>
+
+  <div class="tip-box">
+    Distribuição semanal de 3h/dia: Segunda a Sábado com estudo ativo; Domingo reservado para revisão leve ou descanso. A cada semana, 2 dias focam em Matemática ou Ciências da Natureza para garantir maior carga nessas áreas.
+  </div>
+
+  <div class="topics-grid">
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#185FA5">Matemática (25% da carga)</div>
+      <div class="topic-list">Proporcionalidade · Funções 1º e 2º grau · Geometria plana/espacial · Estatística e probabilidade · Progressões · Trigonometria · Equações</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#3B6D11">Física (15% da carga)</div>
+      <div class="topic-list">Mecânica · Eletrodinâmica · Termodinâmica · Calorimetria · Ondulatória · Óptica · Eletrostática</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#3B6D11">Química (12% da carga)</div>
+      <div class="topic-list">Funções orgânicas · Físico-Química · Química Geral · Reações químicas · Soluções · Eletroquímica · Termoquímica</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#3B6D11">Biologia (12% da carga)</div>
+      <div class="topic-list">Ecologia · Genética · Fisiologia humana · Citologia · Evolução · Histologia · Botânica</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#854F0B">Ciências Humanas (18% da carga)</div>
+      <div class="topic-list">História do Brasil · Geopolítica · Geografia agrária · Filosofia política · Sociologia · Direitos civis · Urbanização</div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-disc" style="color:#534AB7">Linguagens + Redação (18% da carga)</div>
+      <div class="topic-list">Interpretação de texto · Gêneros textuais · Literatura brasileira · Gramática aplicada · Inglês/Espanhol · Redação dissertativa</div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="border-color:#639922">
+    Estrutura diária: 1h Matemática ou Ciências da Natureza + 1h Humanas ou Linguagens + 1h mista (exercícios, revisão ou redação). Aos domingos, 1h de revisão rápida + resolução de questões anteriores do ENEM.
+  </div>
+      </section>
+
+      <section id="panel-temas" class="panel" role="tabpanel" aria-labelledby="tab-temas" aria-hidden="true" tabindex="0">
+        <header class="section-header">
+          <h2 class="month-header">Temas prioritários por disciplina</h2>
+          <p class="month-sub">Baseado no Raio-X SAS Educação (2009–2024) e análise Poliedro/Estratégia Vestibulares</p>
+        </header>
+
+  <div class="tip-box">Estude primeiro o que mais cai. Os temas abaixo representam a maior concentração de questões históricas nas provas do ENEM.</div>
+
+  <div class="topics-grid">
+    <div class="topic-card" style="border-color:#B5D4F4">
+      <div class="topic-disc" style="color:#185FA5">Matemática — top tópicos</div>
+      <div class="topic-list">
+        1. Proporcionalidade e porcentagem (213 q.)<br>
+        2. Geometria plana e espacial (22,5%)<br>
+        3. Funções 1º e 2º grau<br>
+        4. Estatística e probabilidade<br>
+        5. Progressões aritméticas e geométricas<br>
+        6. Trigonometria<br>
+        7. Logaritmos e exponenciais<br>
+        8. Análise combinatória
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#C0DD97">
+      <div class="topic-disc" style="color:#3B6D11">Física — top tópicos</div>
+      <div class="topic-list">
+        1. Mecânica (cinemática, dinâmica, energia)<br>
+        2. Eletrodinâmica (circuitos, corrente)<br>
+        3. Calorimetria (36 questões históricas)<br>
+        4. Ondulatória (som, luz, ondas)<br>
+        5. Óptica geométrica<br>
+        6. Eletrostática<br>
+        7. Termodinâmica
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#C0DD97">
+      <div class="topic-disc" style="color:#3B6D11">Química — top tópicos</div>
+      <div class="topic-list">
+        1. Funções orgânicas (35 q. históricas)<br>
+        2. Físico-Química (equilíbrio, gases)<br>
+        3. Química Geral (tabela periódica, ligações)<br>
+        4. Reações químicas e estequiometria<br>
+        5. Soluções e propriedades coligativas<br>
+        6. Eletroquímica<br>
+        7. Termoquímica
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#C0DD97">
+      <div class="topic-disc" style="color:#3B6D11">Biologia — top tópicos</div>
+      <div class="topic-list">
+        1. Ecologia e desequilíbrio ambiental (62 q.)<br>
+        2. Genética mendeliana e molecular<br>
+        3. Fisiologia humana<br>
+        4. Citologia (célula, divisão celular)<br>
+        5. Evolução biológica<br>
+        6. Histologia<br>
+        7. Botânica e kingdoms
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#FAC775">
+      <div class="topic-disc" style="color:#854F0B">História — top tópicos</div>
+      <div class="topic-list">
+        1. Brasil Colonial (45 q. históricas)<br>
+        2. Era Vargas e República<br>
+        3. Ditadura Militar<br>
+        4. Idade Contemporânea<br>
+        5. Escravidão e abolição<br>
+        6. Imperialismo e Guerras Mundiais<br>
+        7. Guerra Fria
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#FAC775">
+      <div class="topic-disc" style="color:#854F0B">Geografia — top tópicos</div>
+      <div class="topic-list">
+        1. Urbanização (33 q. históricas)<br>
+        2. Geografia agrária e agronegócio<br>
+        3. Geopolítica e globalização<br>
+        4. Biomas e meio ambiente<br>
+        5. Clima e hidrografia brasileira<br>
+        6. Questões ambientais e sustentabilidade<br>
+        7. Cartografia
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#AFA9EC">
+      <div class="topic-disc" style="color:#534AB7">Linguagens — top tópicos</div>
+      <div class="topic-list">
+        1. Competência leitora / interpretação (563 q.)<br>
+        2. Gêneros textuais e tipologia<br>
+        3. Figuras de linguagem<br>
+        4. Literatura brasileira (modernismo, realismo)<br>
+        5. Funções da linguagem<br>
+        6. Variação linguística<br>
+        7. Inglês/Espanhol: interpretação de texto
+      </div>
+    </div>
+    <div class="topic-card" style="border-color:#F5C4B3">
+      <div class="topic-disc" style="color:#712B13">Redação — competências</div>
+      <div class="topic-list">
+        C1. Domínio da modalidade escrita<br>
+        C2. Compreensão do tema e estrutura<br>
+        C3. Seleção e organização de argumentos<br>
+        C4. Coesão e coerência textual<br>
+        C5. Proposta de intervenção (direitos humanos)<br>
+        Temas recentes: gênero, povos tradicionais, herança africana, saúde mental
+      </div>
+    </div>
+  </div>
+      </section>
+
+      <section id="panel-m1" class="panel" role="tabpanel" aria-labelledby="tab-m1" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 1 — Fundamentos e base</h2>
+          <p class="month-sub">Foco: construir base sólida em Matemática e iniciar Ciências da Natureza</p>
+        </header>
+        <div class="tip-box">Neste mês, o objetivo é revisar e fixar os fundamentos. Não avance para tópicos complexos antes de dominar a base de cada disciplina.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 1</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Matemática Básica + Interpretação de Texto</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row" data-disc="b-mat"><div class="day-name">Seg</div><div class="day-content">Proporcionalidade e regra de três <span class="badge b-mat">Mat</span></div></div>
+      <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Porcentagem, juros simples e compostos <span class="badge b-mat">Mat</span></div></div>
+      <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Interpretação de texto e gêneros textuais <span class="badge b-ling">Ling</span></div></div>
+      <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Funções do 1º grau — teoria e gráficos <span class="badge b-mat">Mat</span></div></div>
+      <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Ecologia: cadeias alimentares e biomas <span class="badge b-nat">Nat</span></div></div>
+      <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: estrutura dissertativa + proposta de intervenção <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 2</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Funções + Química Geral</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Funções do 2º grau e equações <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Tabela periódica e ligações químicas <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Brasil Colonial: causas e estrutura <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Geometria plana: áreas e perímetros <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Citologia: estrutura celular e divisão <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Exercícios mistos ENEM anos anteriores <span class="badge b-sim">Exerc</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 3</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Mecânica + Figuras de Linguagem</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Cinemática: MRU e MRUV <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Logaritmos e funções exponenciais <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Figuras de linguagem e variação linguística <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Dinâmica: Leis de Newton e aplicações <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Urbanização e crescimento das cidades <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: praticar introdução e conclusão <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 4</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão + 1º Simulado</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão: funções, proporção, geometria <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: ecologia, citologia, mecânica <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão: interpretação de texto e Brasil Colonial <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado ENEM — Dia 1 (Humanas + Linguagens) <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado ENEM — Dia 2 (Natureza + Matemática) <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Correção e análise de erros do simulado <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m2" class="panel" role="tabpanel" aria-labelledby="tab-m2" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 2 — Aprofundamento em Ciências da Natureza</h2>
+          <p class="month-sub">Foco: Física (mecânica + eletricidade) e Química (reações e orgânica)</p>
+        </header>
+        <div class="tip-box">Dedique atenção especial à resolução de exercícios contextualizados — o ENEM nunca pede cálculo puro, sempre aplica conceitos em situações do cotidiano.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 5</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Energia e Trabalho + Reações Químicas</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Trabalho, energia cinética e potencial <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Geometria espacial: prismas, pirâmides, esfera <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Reações químicas e balanceamento <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Progressões aritméticas e geométricas <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Era Vargas e República Velha <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: desenvolvimento de argumentos <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 6</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Eletrodinâmica + Funções Orgânicas</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Eletrodinâmica: corrente, resistência, Ohm <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Estatística: média, moda, mediana, gráficos <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Literatura: Modernismo e Realismo brasileiro <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Funções orgânicas: nomenclatura e propriedades <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Genética mendeliana: leis e heredograma <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Exercícios ENEM: Ciências da Natureza <span class="badge b-sim">Exerc</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 7</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Calorimetria + Trigonometria</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Calorimetria e trocas de calor <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Trigonometria: seno, cosseno, tangente <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Geografia agrária e questão da terra no Brasil <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Soluções: concentração e propriedades coligativas <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Análise combinatória e probabilidade <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação completa: 1 tema atual + correção <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 8</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão + 2º Simulado</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão: eletrodinâmica, calorimetria, orgânica <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: geometria, trigonometria, estatística <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão: literatura e linguagens <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado completo — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado completo — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise de erros e revisão de pontos fracos <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m3" class="panel" role="tabpanel" aria-labelledby="tab-m3" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 3 — Ciências Humanas em profundidade</h2>
+          <p class="month-sub">Foco: História do Brasil, Geopolítica, Filosofia e Sociologia</p>
+        </header>
+        <div class="tip-box">Continue mantendo ao menos 2 sessões semanais de Matemática e 2 de Ciências da Natureza, mesmo com o foco em Humanas neste mês.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 9</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Ditadura Militar + Ondulatória + Funções</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Ditadura Militar no Brasil (1964–1985) <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Ondulatória: ondas, som e luz <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Filosofia política: contrato social, Locke, Rousseau <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Funções: revisão e questões ENEM <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Fisiologia humana: sistemas do corpo <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: tema de direitos humanos <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 10</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Geopolítica + Eletrostática + Equações</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Geopolítica: blocos econômicos e relações internacionais <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Inequações e sistemas de equações <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Sociologia: cidadania, movimentos sociais e poder <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Eletrostática: cargas, campo e potencial elétrico <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Evolução biológica: Darwin e neodarwinismo <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Questões ENEM: Ciências Humanas (2019–2024) <span class="badge b-sim">Exerc</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 11</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Imperialismo + Termoquímica + Geometria</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Imperialismo, Guerras Mundiais e Guerra Fria <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Geometria analítica: retas e distâncias <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Biomas brasileiros e questões ambientais <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Termoquímica: entalpia e Hess <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Genética molecular: DNA, RNA, síntese proteica <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: estrutura e repertório filosófico <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 12</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão + 3º Simulado</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão: História do Brasil (Colonial ao Contemporâneo) <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: Física (ondulatória, eletrostática, calorimetria) <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão: Matemática (geometria, progressões, prob.) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado completo — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado completo — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise de desempenho e mapa de erros <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m4" class="panel" role="tabpanel" aria-labelledby="tab-m4" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 4 — Intensivo Matemática + Redação</h2>
+          <p class="month-sub">Foco: fechar todos os tópicos de Matemática e consolidar a redação nota 900+</p>
+        </header>
+        <div class="tip-box">Metade do mês com foco intenso em Matemática. Continue alternando com Ciências da Natureza diariamente. Escreva pelo menos 2 redações completas por semana.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 13</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Geometria avançada + Óptica + Literatura</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Geometria: volumes, áreas laterais e totais <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Óptica geométrica: reflexão, refração, lentes <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Literatura: Romantismo e Naturalismo <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Matrizes, determinantes e sistemas lineares <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Eletroquímica: pilhas, eletrólise <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação completa sobre tema social atual <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 14</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Trigonometria avançada + Botânica + Gramática</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Trigonometria: lei dos senos e cossenos <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Botânica: reprodução, angiospermas <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Gramática: concordância, regência, coesão <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Funções: revisão e questões difíceis ENEM <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Termodinâmica: leis e processos <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Questões ENEM: Matemática (últimos 5 anos) <span class="badge b-sim">Exerc</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 15</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Probabilidade + Histologia + Filosofia</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Probabilidade: eventos, permutações e combinações <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Histologia: tecidos humanos <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Filosofia: moral e ética (Kant, Aristóteles) <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Estatística: desvio padrão e análise de dados <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Equilíbrio químico e cinética química <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação completa com correção das 5 competências <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 16</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão Geral + 4º Simulado</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão: todos os tópicos de Matemática <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: Química e Biologia <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão: Física e atualidades <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise e revisão de pontos críticos <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m5" class="panel" role="tabpanel" aria-labelledby="tab-m5" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 5 — Consolidação e questões contextualizadas</h2>
+          <p class="month-sub">Foco: resolver questões no formato ENEM, treinar interpretação e aplicação</p>
+        </header>
+        <div class="tip-box">A partir deste mês, diminua o estudo de teoria nova e aumente o tempo de resolução de questões de provas reais do ENEM. Treine leitura de gráficos, tabelas e textos científicos.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 17</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão Matemática + Física contextualizada</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Questões ENEM: proporcionalidade e funções <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Física: questões contextualizadas de mecânica <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Inglês/Espanhol: interpretação de texto <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Questões ENEM: geometria e trigonometria <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Química: questões de orgânica e físico-química <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação + atualidades: leitura de notícias <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 18</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Biologia + Matemática financeira</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Biologia: questões de ecologia e genética <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Matemática financeira: juros, investimentos <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Sociologia: desigualdade social e trabalho <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Física: eletrodinâmica (circuitos em série e paralelo) <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Questões ENEM: estatística e probabilidade <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Questões ENEM antigas: revisão geral <span class="badge b-sim">Exerc</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 19</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Atualidades + Questões difíceis</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Questões difíceis ENEM: Matemática nível alto <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Atualidades: temas sociais, ambientais e tecnológicos <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Química: questões de soluções e eletroquímica <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Questões difíceis ENEM: Física nível alto <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Revisão de Humanas com questões ENEM <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação completa — tema ambiental ou tecnológico <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 20</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">5º Simulado + Análise detalhada</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão geral: pontos fracos identificados <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: temas de Redação mais cobrados <span class="badge b-red">Red</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão focada: Ciências da Natureza <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise detalhada: TRI e distribuição de erros <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m6" class="panel" role="tabpanel" aria-labelledby="tab-m6" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 6 — Revisão cíclica e simulados intensivos</h2>
+          <p class="month-sub">Foco: revisar toda a matéria de forma cíclica, 2 simulados no mês</p>
+        </header>
+        <div class="tip-box">Agora é hora de girar o conteúdo: revisite cada matéria semanalmente em blocos curtos e intensos. Quantidade de questões resolvidas é o fator mais importante nesta fase.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 21</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Bloco intensivo: Matemática + Física</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">50 questões de Matemática: todos os tópicos <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">30 questões de Física ENEM (2018–2024) <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão de erros + reforço nos pontos fracos <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">30 questões de Química ENEM <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">30 questões de Biologia ENEM <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação + revisão de repertório sociológico <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 22</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">6º Simulado + Revisão Humanas</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">30 questões de História e Geografia ENEM <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">30 questões de Linguagens e Literatura <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão fórmulas Matemática e Física <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise de desempenho e ajuste de estratégia <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 23</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão cíclica: temas mais errados</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Tópico mais errado em Matemática (ver simulados) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Tópico mais errado em Física/Química <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão de Humanas: tópicos com mais erros <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Revisão de Biologia: evolução e fisiologia <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Maratona de questões: 60 questões mistas <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: 2 textos completos com correção <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 24</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">7º Simulado + Atualidades</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Atualidades: leitura de jornais e artigos científicos <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Questões difíceis de Matemática (maratona) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Questões difíceis de Ciências da Natureza <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado — Dia 1 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado — Dia 2 <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise de TRI e estratégia de prova <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m7" class="panel" role="tabpanel" aria-labelledby="tab-m7" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 7 — Reta final: revisão e estratégia de prova</h2>
+          <p class="month-sub">Foco: consolidar pontos fortes, fechar lacunas e aprender a gerenciar o tempo de prova</p>
+        </header>
+        <div class="tip-box">Treine gestão de tempo: 45 questões em 5h30. Calcule a média de 7 minutos por questão e pratique nos simulados. Não deixe questões em branco.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 25</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Consolidação Matemática</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão rápida: fórmulas e macetes Matemática <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Resolução da prova ENEM 2023 completa <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão rápida: Física (fórmulas e aplicações) <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Resolução da prova ENEM 2022 (Natureza) <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Revisão: Química e Biologia — resumo final <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: 1 texto completo + análise de competências <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 26</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão Humanas e Linguagens</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Resolução da prova ENEM 2024 (Humanas) <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão rápida: Literatura e gêneros textuais <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Questões ENEM de Linguagens (2020–2024) <span class="badge b-ling">Ling</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Revisão: Filosofia e Sociologia (resumo) <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Maratona de questões: 90 questões mistas <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">8º Simulado completo (cronometrado) <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 27</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Prova real + Gestão de tempo</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Análise do simulado + reforço em erros <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Treino de tempo: 45 questões Mat em 5h <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Repertório para redação: pensadores e dados <span class="badge b-red">Red</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Questões ENEM: temas interdisciplinares <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Revisão final: Matemática básica (proporção, %) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação + atualidades: possíveis temas 2025/2026 <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 28</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">9º Simulado + Análise final</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão geral: fichas e resumos de todos os tópicos <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: tópicos críticos de Ciências da Natureza <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Revisão: tópicos críticos de Matemática <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Simulado — Dia 1 (cronometrado) <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Simulado — Dia 2 (cronometrado) <span class="badge b-sim">Sim</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Análise final: evolução de notas nos simulados <span class="badge b-sim">Sim</span></div></div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="panel-m8" class="panel" role="tabpanel" aria-labelledby="tab-m8" aria-hidden="true" tabindex="0" data-schedule>
+        <header class="section-header">
+          <h2 class="month-header">Mês 8 — Semana da prova: revisão leve e descanso</h2>
+          <p class="month-sub">Foco: manter o ritmo, descansar a mente e chegar à prova no pico da forma</p>
+        </header>
+        <div class="tip-box" style="border-color:#D85A30">Nas últimas 2 semanas antes da prova: reduza a intensidade para 1h30/dia. Não estude conteúdo novo. Revise apenas seus resumos e resolva poucas questões. Priorize sono e alimentação.</div>
+        <div class="week-grid">
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 29</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Revisão leve e confiança</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão: fórmulas de Matemática (fichas) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">Revisão: conceitos chave de Física e Química <span class="badge b-nat">Nat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Leitura de resumos: Humanas e Linguagens <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">15 questões fáceis/médias de cada área <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Leitura de notícias e atualidades <span class="badge b-hum">Hum</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Redação: 1 texto rápido e revisão das competências <span class="badge b-red">Red</span></div></div>
+            </div>
+          </details>
+
+          <details class="week-card" open>
+            <summary class="week-summary">
+              <div class="week-meta"><span class="week-label">Semana 30</span><span class="week-hint">Toque para abrir/fechar</span></div>
+              <h3 class="week-title">Últimos dias — revisão mínima e descanso</h3>
+            </summary>
+            <div class="week-body">
+              <div class="day-row"><div class="day-name">Seg</div><div class="day-content">Revisão levíssima: resumos visuais (mapas mentais) <span class="badge b-sim">Exerc</span></div></div>
+              <div class="day-row"><div class="day-name">Ter</div><div class="day-content">10 questões de Matemática (só as que você domina) <span class="badge b-mat">Mat</span></div></div>
+              <div class="day-row"><div class="day-name">Qua</div><div class="day-content">Descanso mental — leitura livre, caminhada <span class="badge b-sim">Descanso</span></div></div>
+              <div class="day-row"><div class="day-name">Qui</div><div class="day-content">Verificar documentos, local de prova, horário <span class="badge b-sim">Logística</span></div></div>
+              <div class="day-row"><div class="day-name">Sex</div><div class="day-content">Descanso total — dormir bem, relaxar <span class="badge b-sim">Descanso</span></div></div>
+              <div class="day-row"><div class="day-name">Sáb</div><div class="day-content">Descanso total — preparação para o Dia 1 amanhã <span class="badge b-sim">Descanso</span></div></div>
+            </div>
+          </details>
+        </div>
+        <div class="tip-box" style="margin-top: 1rem; border-color:#639922">
+          Lembrete ENEM: Dia 1 — Linguagens e Ciências Humanas (5h30, das 13h30 às 19h). Dia 2 — Ciências da Natureza e Matemática (5h30, das 13h30 às 19h). Chegue com antecedência. Leve água e lanche. Durma bem nas noites anteriores.
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        const KEY_TAB = "cronograma.activeTab";
+        const KEY_THEME = "cronograma.theme";
+
+        const tablist = document.querySelector('[role="tablist"]');
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+        const q = document.getElementById("q");
+        const disc = document.getElementById("disc");
+        const toggleTheme = document.getElementById("toggleTheme");
+
+        function normalize(str) {
+          return String(str || "")
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function setTheme(theme) {
+          if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+          else document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem(KEY_THEME, theme);
+        }
+
+        function setTab(tabId, { focus = false, save = true } = {}) {
+          const tab = document.getElementById(tabId);
+          if (!tab) return;
+          const panelId = tab.getAttribute("aria-controls");
+
+          tabs.forEach((t) => {
+            const selected = t.id === tabId;
+            t.setAttribute("aria-selected", String(selected));
+            t.tabIndex = selected ? 0 : -1;
+          });
+          panels.forEach((p) => {
+            const active = p.id === panelId;
+            p.setAttribute("aria-hidden", String(!active));
+          });
+
+          if (save) localStorage.setItem(KEY_TAB, tabId);
+          if (focus) tab.focus();
+
+          applyFilters();
+        }
+
+        function getActivePanel() {
+          return panels.find((p) => p.getAttribute("aria-hidden") === "false") || null;
+        }
+
+        function inferDiscFromBadge(row) {
+          const badge = row.querySelector(".badge");
+          if (!badge) return "";
+          if (badge.classList.contains("b-mat")) return "b-mat";
+          if (badge.classList.contains("b-nat")) return "b-nat";
+          if (badge.classList.contains("b-hum")) return "b-hum";
+          if (badge.classList.contains("b-ling")) return "b-ling";
+          if (badge.classList.contains("b-red")) return "b-red";
+          if (badge.classList.contains("b-sim")) return "b-sim";
+          return "";
+        }
+
+        function applyFilters() {
+          const panel = getActivePanel();
+          if (!panel) return;
+          const query = normalize(q.value);
+          const discValue = disc.value;
+
+          const rows = Array.from(panel.querySelectorAll(".day-row"));
+          rows.forEach((row) => {
+            const rowDisc = row.getAttribute("data-disc") || inferDiscFromBadge(row) || "";
+            const matchesDisc = !discValue || rowDisc === discValue;
+            const text = normalize(row.textContent);
+            const matchesQuery = !query || text.includes(query);
+            row.style.display = matchesDisc && matchesQuery ? "" : "none";
+          });
+
+          const weeks = Array.from(panel.querySelectorAll(".week-card"));
+          weeks.forEach((week) => {
+            const anyVisible = Array.from(week.querySelectorAll(".day-row")).some(
+              (r) => r.style.display !== "none"
+            );
+            week.style.display = anyVisible ? "" : "none";
+          });
+        }
+
+        tablist.addEventListener("click", (e) => {
+          const btn = e.target.closest('[role="tab"]');
+          if (!btn) return;
+          setTab(btn.id, { focus: true });
+        });
+
+        tablist.addEventListener("keydown", (e) => {
+          const current = document.activeElement.closest('[role="tab"]');
+          if (!current) return;
+          const idx = tabs.indexOf(current);
+          if (idx < 0) return;
+
+          const key = e.key;
+          let next = null;
+          if (key === "ArrowRight" || key === "ArrowDown") next = tabs[(idx + 1) % tabs.length];
+          if (key === "ArrowLeft" || key === "ArrowUp") next = tabs[(idx - 1 + tabs.length) % tabs.length];
+          if (key === "Home") next = tabs[0];
+          if (key === "End") next = tabs[tabs.length - 1];
+          if (key === "Enter" || key === " ") {
+            e.preventDefault();
+            setTab(current.id, { focus: true });
+            return;
+          }
+          if (!next) return;
+          e.preventDefault();
+          next.focus();
+          setTab(next.id, { focus: false });
+        });
+
+        q.addEventListener("input", applyFilters);
+        disc.addEventListener("change", applyFilters);
+
+        toggleTheme.addEventListener("click", () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+          setTheme(isDark ? "light" : "dark");
+        });
+
+        const savedTheme = localStorage.getItem(KEY_THEME);
+        if (savedTheme === "dark" || savedTheme === "light") setTheme(savedTheme);
+        else {
+          const prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          setTheme(prefersDark ? "dark" : "light");
+        }
+
+        const savedTab = localStorage.getItem(KEY_TAB);
+        if (savedTab && document.getElementById(savedTab)) setTab(savedTab, { save: false });
+        applyFilters();
+      })();
+    </script>
+  </body>
+</html>
